@@ -1,0 +1,133 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  features?: string[];
+  cta?: {
+    text: string;
+    href: string;
+  };
+}
+
+const { title, description, icon, features = [], cta } = Astro.props;
+---
+
+<div class="service-card">
+  <div class="card-header">
+    <div class="icon">{icon}</div>
+    <h3>{title}</h3>
+  </div>
+
+  <p class="description">{description}</p>
+
+  {features.length > 0 && (
+    <ul class="features">
+      {features.map((feature) => (
+        <li>
+          <span class="checkmark">✓</span>
+          {feature}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {cta && (
+    <a href={cta.href} class="cta-button">
+      {cta.text}
+      <span class="arrow">→</span>
+    </a>
+  )}
+</div>
+
+<style>
+  .service-card {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.05));
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 1rem;
+    padding: var(--spacing-xl);
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    backdrop-filter: blur(10px);
+  }
+
+  .service-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow), var(--shadow-lg);
+    transform: translateY(-8px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .icon {
+    font-size: 2.5rem;
+    min-width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.3), rgba(6, 182, 212, 0.3));
+    border-radius: 0.75rem;
+  }
+
+  h3 {
+    font-size: var(--font-size-lg);
+    margin: 0;
+  }
+
+  .description {
+    color: var(--color-gray-300);
+    margin-bottom: var(--spacing-lg);
+    flex-grow: 1;
+  }
+
+  .features {
+    list-style: none;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-gray-300);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .checkmark {
+    color: var(--color-success);
+    font-weight: 700;
+    min-width: 20px;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-base);
+    margin-top: auto;
+  }
+
+  .cta-button:hover {
+    color: var(--color-accent-light);
+  }
+
+  .arrow {
+    transition: transform var(--transition-base);
+  }
+
+  .cta-button:hover .arrow {
+    transform: translateX(4px);
+  }
+</style>

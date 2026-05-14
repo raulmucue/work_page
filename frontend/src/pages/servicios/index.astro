@@ -1,0 +1,246 @@
+---
+import MainLayout from '@layouts/MainLayout.astro';
+import HeroSection from '@components/HeroSection.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import EmbedComponent from '@components/EmbedComponent.astro';
+---
+
+<MainLayout title="Servicios - AudioStudio">
+  <HeroSection
+    heading="Servicios Profesionales"
+    subheading="Soluciones de audio para cada etapa de tu proyecto musical"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div id="mixing" class="service-detail">
+        <div class="service-grid">
+          <div class="service-text">
+            <h2>🎚️ Mixing</h2>
+            <p>
+              El mixing es el arte de equilibrar y fusionar todos los elementos de tu canción. 
+              Utilizamos técnicas profesionales para lograr un sonido coherente, dinámico y cautivador.
+            </p>
+
+            <h3>Qué incluye:</h3>
+            <ul class="service-list">
+              <li>Análisis y organización de pistas</li>
+              <li>Ecualización y compresión profesional</li>
+              <li>Efectos de espacio y movimiento</li>
+              <li>Automatización de parámetros</li>
+              <li>Mezcla estéreo e inmersiva</li>
+              <li>Referencia a múltiples sistemas</li>
+            </ul>
+
+            <h3>Inversión:</h3>
+            <p class="price">Consultar presupuesto según duración y complejidad</p>
+          </div>
+
+          <div class="service-embeds">
+            <EmbedComponent
+              type="audio"
+              src="/samples/mixing-sample-1.mp3"
+              description="Ejemplo de Mixing - Before/After"
+              height="60px"
+            />
+            <EmbedComponent
+              type="soundcloud"
+              src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1234567&color=%236d28d9&auto_play=false"
+              description="Portfolio de Mixing"
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div id="mastering" class="service-detail">
+        <div class="service-grid">
+          <div class="service-embeds">
+            <EmbedComponent
+              type="audio"
+              src="/samples/mastering-sample-1.mp3"
+              description="Ejemplo de Mastering - Varios Géneros"
+              height="60px"
+            />
+            <EmbedComponent
+              type="youtube"
+              src="dQw4w9WgXcQ"
+              description="Proceso de Mastering"
+            />
+          </div>
+
+          <div class="service-text">
+            <h2>🎯 Mastering</h2>
+            <p>
+              El mastering es el último paso crucial antes de publicar. 
+              Optimizamos tu mezcla para sonar perfecta en cualquier dispositivo y plataforma.
+            </p>
+
+            <h3>Qué incluye:</h3>
+            <ul class="service-list">
+              <li>Análisis crítico de la mezcla</li>
+              <li>Ecualización quirúrgica</li>
+              <li>Compresión multibanda</li>
+              <li>Limitación y metering</li>
+              <li>Entrega en múltiples formatos</li>
+              <li>Optimización para plataformas streaming</li>
+            </ul>
+
+            <h3>Inversión:</h3>
+            <p class="price">Por canción o paquete de álbum</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div id="interpretacion" class="service-detail">
+        <div class="service-grid">
+          <div class="service-text">
+            <h2>🎤 Interpretación</h2>
+            <p>
+              Desde grabación de voces limpias hasta arreglos de instrumentos complejos. 
+              Capturamos la esencia de tu idea musical con profesionalismo y creatividad.
+            </p>
+
+            <h3>Qué incluye:</h3>
+            <ul class="service-list">
+              <li>Grabación en estudio profesional</li>
+              <li>Edición y corrección de tiempo</li>
+              <li>Comping de tomas múltiples</li>
+              <li>Arreglos y producción</li>
+              <li>Consultoría creativa</li>
+              <li>Entrega de archivos de sesión</li>
+            </ul>
+
+            <h3>Inversión:</h3>
+            <p class="price">Por hora o por proyecto</p>
+          </div>
+
+          <div class="service-embeds">
+            <EmbedComponent
+              type="audio"
+              src="/samples/recording-sample-1.mp3"
+              description="Muestra de Grabación de Voces"
+              height="60px"
+            />
+            <EmbedComponent
+              type="soundcloud"
+              src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1234567&color=%236d28d9&auto_play=false"
+              description="Proyectos de Interpretación"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-cta">
+    <div class="container">
+      <h2>Cuéntame sobre tu proyecto</h2>
+      <p>¿Necesitas más de un servicio? Podemos crear un paquete personalizado para ti.</p>
+      <a href="/contacto" class="button button-primary">Contactar</a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .service-detail {
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-3xl);
+    align-items: center;
+  }
+
+  .service-grid:nth-child(1) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .service-grid:nth-child(3) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .service-text h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .service-text p {
+    color: var(--color-gray-300);
+    margin-bottom: var(--spacing-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .service-text h3 {
+    font-size: var(--font-size-lg);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+  }
+
+  .service-list {
+    list-style: none;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .service-list li {
+    padding: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+    position: relative;
+    color: var(--color-gray-300);
+  }
+
+  .service-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  .price {
+    font-weight: 600;
+    color: var(--color-accent);
+    font-size: var(--font-size-lg);
+  }
+
+  .service-embeds {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(109, 40, 217, 0.2);
+    margin: var(--spacing-3xl) 0;
+  }
+
+  .contact-cta {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.15), rgba(6, 182, 212, 0.1));
+    border-radius: 1rem;
+    text-align: center;
+    padding: var(--spacing-3xl) var(--spacing-lg);
+  }
+
+  .contact-cta h2 {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .contact-cta p {
+    color: var(--color-gray-300);
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-lg);
+  }
+
+  @media (max-width: 768px) {
+    .service-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+    }
+  }
+</style>

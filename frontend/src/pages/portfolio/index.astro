@@ -1,0 +1,193 @@
+---
+import MainLayout from '@layouts/MainLayout.astro';
+import HeroSection from '@components/HeroSection.astro';
+import PortfolioCard from '@components/PortfolioCard.astro';
+---
+
+<MainLayout title="Portfolio - AudioStudio">
+  <HeroSection
+    heading="Mi Trabajo"
+    subheading="Proyectos que he tenido el honor de mezclar y masterizar"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="portfolio-grid">
+        <PortfolioCard
+          title="Indie Dreams"
+          category="Mixing & Mastering"
+          image="/portfolio/project-1.jpg"
+          description="Mezcla y masterización de EP de 5 canciones indie pop"
+          details={[
+            'Artista: Dream Band',
+            'Género: Indie Pop',
+            'Duración: 18 minutos',
+            'Plataformas: Spotify, Apple Music, YouTube'
+          ]}
+        />
+
+        <PortfolioCard
+          title="Electronic Vibes"
+          category="Mixing"
+          image="/portfolio/project-2.jpg"
+          description="Mezcla de álbum completo de música electrónica experimental"
+          details={[
+            'Artista: Synth Wave',
+            'Género: Electronic',
+            'Duración: 45 minutos',
+            'Técnica: Mezcla estéreo inmersiva'
+          ]}
+        />
+
+        <PortfolioCard
+          title="Acoustic Sessions"
+          category="Grabación & Mezcla"
+          image="/portfolio/project-3.jpg"
+          description="Grabación y mezcla de sesiones acústicas en vivo"
+          details={[
+            'Artista: Local Collective',
+            'Género: Acoustic',
+            'Duración: 30 minutos',
+            'Formato: Video & Audio'
+          ]}
+        />
+
+        <PortfolioCard
+          title="Hip Hop Chronicles"
+          category="Mixing"
+          image="/portfolio/project-4.jpg"
+          description="Mezcla de beats y pistas vocales de hip hop"
+          details={[
+            'Artista: Varios',
+            'Género: Hip Hop / Rap',
+            'Duración: 60 minutos',
+            'Técnica: Mezcla profesional'
+          ]}
+        />
+
+        <PortfolioCard
+          title="Pop Commercial"
+          category="Mastering"
+          image="/portfolio/project-5.jpg"
+          description="Masterización para distribución comercial"
+          details={[
+            'Artista: Pop Stars',
+            'Género: Pop',
+            'Duración: 12 minutos',
+            'Entrega: Múltiples formatos'
+          ]}
+        />
+
+        <PortfolioCard
+          title="Corporate Jingles"
+          category="Grabación & Mezcla"
+          image="/portfolio/project-6.jpg"
+          description="Grabación y producción de jingles corporativos"
+          details={[
+            'Cliente: Empresa X',
+            'Género: Commercial',
+            'Duración: 5 minutos',
+            'Alcance: Marketing'
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">
+        Números que hablan
+      </h2>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>50+</h3>
+          <p>Proyectos Completados</p>
+        </div>
+        <div class="stat-item">
+          <h3>15+</h3>
+          <p>Años de Experiencia</p>
+        </div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p>Satisfacción de Clientes</p>
+        </div>
+        <div class="stat-item">
+          <h3>10M+</h3>
+          <p>Streams Acumulados</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section">
+    <div class="container">
+      <h2 style="text-align: center;">¿Quieres que trabaje en tu proyecto?</h2>
+      <p style="text-align: center; color: var(--color-gray-300); margin: var(--spacing-lg) 0 var(--spacing-xl);">
+        Contacta conmigo para discutir tu proyecto y presupuesto
+      </p>
+      <div style="text-align: center;">
+        <a href="/contacto" class="button button-primary">Enviar Mensaje</a>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .stat-item {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.05));
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 1rem;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    text-align: center;
+    transition: all var(--transition-base);
+  }
+
+  .stat-item:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .stat-item h3 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .stat-item p {
+    color: var(--color-gray-300);
+    font-size: var(--font-size-base);
+  }
+
+  .contact-section {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.15), rgba(6, 182, 212, 0.1));
+    border-radius: 1rem;
+    padding: var(--spacing-3xl) var(--spacing-lg);
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

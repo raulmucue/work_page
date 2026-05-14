@@ -1,0 +1,285 @@
+---
+import MainLayout from '@layouts/MainLayout.astro';
+import HeroSection from '@components/HeroSection.astro';
+---
+
+<MainLayout title="Sobre mí - AudioStudio">
+  <HeroSection
+    heading="Mi Historia"
+    subheading="Ingeniero de sonido y productor musical con pasión por la excelencia"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Quién soy</h2>
+          <p>
+            Soy un ingeniero de sonido y productor musical dedicado a transformar ideas
+            musicales en obras maestras sonoras. Con más de 15 años de experiencia en la 
+            industria de la música, he tenido el privilegio de trabajar con artistas de 
+            diversos géneros y niveles.
+          </p>
+
+          <h3>Mi Enfoque</h3>
+          <p>
+            Creo que cada proyecto es único y merece una atención personalizada. No se trata
+            solo de técnica, sino de entender la visión artística del músico y ayudarle
+            a alcanzarla. Combino experiencia técnica con sensibilidad creativa.
+          </p>
+
+          <h3>Equipamiento</h3>
+          <ul class="equipment-list">
+            <li>Studio profesional con aislamiento acústico</li>
+            <li>Equipos de grabación de referencia (Neumann, RME, Universal Audio)</li>
+            <li>Monitor de audio calibrado y tratamiento acústico optimizado</li>
+            <li>Software de última generación: Pro Tools, Logic Pro, Ableton Live</li>
+            <li>Plugins de terceros profesionales</li>
+          </ul>
+
+          <h3>Experiencia</h3>
+          <p>
+            Mi trayectoria incluye trabajo en géneros variados: pop, indie, hip-hop, 
+            electrónico, folk y mucho más. He masterizado para plataformas como Spotify, 
+            Apple Music, y YouTube, garantizando que la música suene perfecta en cualquier 
+            dispositivo.
+          </p>
+        </div>
+
+        <div class="about-sidebar">
+          <div class="bio-card">
+            <h3>Dato Rápido</h3>
+            <ul>
+              <li><strong>Experiencia:</strong> 15+ años</li>
+              <li><strong>Proyectos:</strong> 50+</li>
+              <li><strong>Géneros:</strong> Múltiples</li>
+              <li><strong>Especialidad:</strong> Mixing & Mastering</li>
+            </ul>
+          </div>
+
+          <div class="bio-card">
+            <h3>Certificaciones</h3>
+            <ul>
+              <li>Certified Pro Tools Operator</li>
+              <li>Audio Engineering Society Member</li>
+              <li>Acústica y Física del Sonido</li>
+              <li>Producción Musical Avanzada</li>
+            </ul>
+          </div>
+
+          <div class="bio-card">
+            <h3>Filosofía</h3>
+            <p>
+              "La buena música merece un sonido excepcional. Mi objetivo es ayudarte 
+              a que tu arte brille de la mejor forma posible."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section timeline">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">
+        Mi Recorrido
+      </h2>
+
+      <div class="timeline-items">
+        <div class="timeline-item">
+          <div class="timeline-marker">2008</div>
+          <div class="timeline-content">
+            <h3>Inicio en la Música</h3>
+            <p>Comencé mi carrera como productor musical en un pequeño estudio.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">2012</div>
+          <div class="timeline-content">
+            <h3>Studio Profesional</h3>
+            <p>Abrí mi propio estudio de mixing y mastering totalmente equipado.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">2016</div>
+          <div class="timeline-content">
+            <h3>Crecimiento</h3>
+            <p>Pasé a trabajar con artistas independientes de alto nivel a nivel internacional.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">2020</div>
+          <div class="timeline-content">
+            <h3>Mastering Online</h3>
+            <p>Expandí servicios de mastering remoto permitiendo colaboración global.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">2024</div>
+          <div class="timeline-content">
+            <h3>Presente</h3>
+            <p>Continuando con la pasión de ayudar artistas a perfeccionar su sonido.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-3xl);
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .about-text h3 {
+    font-size: var(--font-size-lg);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+  }
+
+  .about-text p {
+    color: var(--color-gray-300);
+    margin-bottom: var(--spacing-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .equipment-list {
+    list-style: none;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .equipment-list li {
+    padding: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+    position: relative;
+    color: var(--color-gray-300);
+  }
+
+  .equipment-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .bio-card {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.05));
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 1rem;
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+  }
+
+  .bio-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .bio-card h3 {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+  }
+
+  .bio-card ul {
+    list-style: none;
+  }
+
+  .bio-card li {
+    padding: var(--spacing-xs) 0;
+    color: var(--color-gray-300);
+    font-size: var(--font-size-sm);
+  }
+
+  .bio-card p {
+    color: var(--color-gray-300);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .timeline-items {
+    position: relative;
+  }
+
+  .timeline-items::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+    position: relative;
+  }
+
+  .timeline-marker {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: var(--color-white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    z-index: 1;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .timeline-content h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .timeline-content p {
+    color: var(--color-gray-300);
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 768px) {
+    .about-content {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline-items::before {
+      left: 20px;
+    }
+
+    .timeline-item {
+      grid-template-columns: 40px 1fr;
+    }
+
+    .timeline-marker {
+      width: 40px;
+      height: 40px;
+      font-size: var(--font-size-sm);
+    }
+  }
+</style>

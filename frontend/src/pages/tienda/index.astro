@@ -1,0 +1,304 @@
+---
+import MainLayout from '@layouts/MainLayout.astro';
+import HeroSection from '@components/HeroSection.astro';
+---
+
+<MainLayout title="Tienda - AudioStudio">
+  <HeroSection
+    heading="Tienda de Audio"
+    subheading="Recursos, presets y paquetes para mejorar tu producción musical"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="coming-soon">
+        <div class="coming-soon-content">
+          <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--spacing-lg);">
+            Tienda en Desarrollo
+          </h1>
+          <p style="font-size: var(--font-size-lg); color: var(--color-gray-300); margin-bottom: var(--spacing-xl);">
+            Estamos preparando una selección especial de recursos, presets y cursos
+            para productores musicales. Próximamente disponible.
+          </p>
+
+          <div class="coming-soon-preview">
+            <div class="preview-item">
+              <h3>📦 Presets</h3>
+              <p>Paquetes de presets profesionales para DAWs populares</p>
+            </div>
+            <div class="preview-item">
+              <h3>🎓 Cursos</h3>
+              <p>Tutoriales en video sobre mixing, mastering y producción</p>
+            </div>
+            <div class="preview-item">
+              <h3>🛠️ Plantillas</h3>
+              <p>Templates de sesión lista para usar en tu DAW</p>
+            </div>
+            <div class="preview-item">
+              <h3>📚 E-books</h3>
+              <p>Guías completas sobre técnicas de producción</p>
+            </div>
+          </div>
+
+          <div class="newsletter-signup">
+            <h3>Notificaciones de Tienda</h3>
+            <p>Suscríbete para recibir notificaciones cuando la tienda esté lista</p>
+            <form class="newsletter-form" id="newsletter-form">
+              <input
+                type="email"
+                placeholder="Tu email..."
+                required
+              />
+              <button type="submit" class="button button-primary">
+                Notificarme
+              </button>
+            </form>
+            <div id="newsletter-message" class="newsletter-message" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section categories">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">
+        Categorías Planeadas
+      </h2>
+
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="category-icon">🎚️</div>
+          <h3>Mixing Essentials</h3>
+          <p>Todo lo que necesitas para mezclas profesionales</p>
+          <span class="coming-badge">Próximo</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🎯</div>
+          <h3>Mastering Toolkit</h3>
+          <p>Herramientas y guías para masterización</p>
+          <span class="coming-badge">Próximo</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🎤</div>
+          <h3>Vocal Production</h3>
+          <p>Especializado en grabación y tratamiento de voces</p>
+          <span class="coming-badge">Próximo</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🎹</div>
+          <h3>Synth & Keys</h3>
+          <p>Presets y técnicas para síntesis</p>
+          <span class="coming-badge">Próximo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .coming-soon {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .coming-soon-content {
+    text-align: center;
+    max-width: 700px;
+  }
+
+  .coming-soon-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .preview-item {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.05));
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 0.75rem;
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+  }
+
+  .preview-item:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+
+  .preview-item h3 {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .preview-item p {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-400);
+  }
+
+  .newsletter-signup {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.15), rgba(6, 182, 212, 0.1));
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 1rem;
+    padding: var(--spacing-2xl);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .newsletter-signup h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .newsletter-signup p {
+    color: var(--color-gray-300);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: var(--spacing-md);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: var(--spacing-md);
+    background: rgba(109, 40, 217, 0.1);
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 0.5rem;
+    color: var(--color-white);
+    font-family: var(--font-sans);
+  }
+
+  .newsletter-form input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: rgba(109, 40, 217, 0.15);
+  }
+
+  .newsletter-form input::placeholder {
+    color: var(--color-gray-600);
+  }
+
+  .newsletter-message {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    border-radius: 0.5rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .newsletter-message.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--color-success);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .category-card {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.05));
+    border: 1px solid rgba(109, 40, 217, 0.3);
+    border-radius: 1rem;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    text-align: center;
+    transition: all var(--transition-base);
+    position: relative;
+  }
+
+  .category-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-8px);
+  }
+
+  .category-icon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .category-card h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .category-card p {
+    color: var(--color-gray-300);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .coming-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: var(--color-white);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-form {
+      flex-direction: column;
+    }
+
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('newsletter-form') as HTMLFormElement;
+  const messageDiv = document.querySelector('.newsletter-message') as HTMLDivElement;
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const email = formData.get('email');
+
+      try {
+        // Aquí es donde enviarías los datos a tu backend
+        // const response = await fetch('/api/newsletter', {
+        //   method: 'POST',
+        //   headers: { 'Content-Type': 'application/json' },
+        //   body: JSON.stringify({ email })
+        // });
+
+        const messageEl = document.getElementById('newsletter-message') as HTMLDivElement;
+        if (messageEl) {
+          messageEl.textContent = '✓ Te notificaremos cuando la tienda esté lista.';
+          messageEl.classList.add('success');
+          messageEl.style.display = 'block';
+        }
+
+        form.reset();
+
+        setTimeout(() => {
+          if (messageEl) messageEl.style.display = 'none';
+        }, 5000);
+      } catch (error) {
+        const messageEl = document.getElementById('newsletter-message') as HTMLDivElement;
+        if (messageEl) {
+          messageEl.textContent = '✗ Error al registrar. Intenta de nuevo.';
+          messageEl.style.display = 'block';
+        }
+      }
+    });
+  }
+</script>

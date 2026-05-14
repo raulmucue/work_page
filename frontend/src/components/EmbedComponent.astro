@@ -1,0 +1,120 @@
+---
+export interface Props {
+  title: string;
+  src: string;
+  type: 'audio' | 'video' | 'spotify' | 'soundcloud' | 'youtube';
+  width?: string;
+  height?: string;
+  description?: string;
+}
+
+const { title, src, type, width = '100%', height, description } = Astro.props;
+
+// Determine aspect ratio and height based on type
+const aspectRatio = {
+  audio: 'auto',
+  video: '16 / 9',
+  spotify: '1',
+  soundcloud: '3 / 4',
+  youtube: '16 / 9',
+};
+
+const defaultHeight = {
+  audio: '180px',
+  video: '500px',
+  spotify: '380px',
+  soundcloud: '500px',
+  youtube: '500px',
+};
+---
+
+<div class="embed-container">
+  {description && <p class="embed-title">{description}</p>}
+  
+  <div class="embed-wrapper" style={`aspect-ratio: ${aspectRatio[type]}; height: ${height || defaultHeight[type]}; width: ${width};`}>
+    {type === 'audio' && (
+      <audio controls style="width: 100%; height: 100%;">
+        <source src={src} type="audio/mpeg" />
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+    )}
+
+    {type === 'video' && (
+      <iframe
+        width="100%"
+        height="100%"
+        src={src}
+        frameborder="0"
+        allowfullscreen=""
+        loading="lazy"
+      ></iframe>
+    )}
+
+    {type === 'spotify' && (
+      <iframe
+        style="border-radius:12px"
+        src={`https://open.spotify.com/embed/track/${src}?utm_source=generator`}
+        width="100%"
+        height="100%"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    )}
+
+    {type === 'soundcloud' && (
+      <iframe
+        width="100%"
+        height="100%"
+        scrolling="no"
+        frameborder="no"
+        allow="autoplay"
+        src={src}
+      ></iframe>
+    )}
+
+    {type === 'youtube' && (
+      <iframe
+        width="100%"
+        height="100%"
+        src={`https://www.youtube.com/embed/${src}`}
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    )}
+  </div>
+</div>
+
+<style>
+  .embed-container {
+    margin: var(--spacing-lg) 0;
+  }
+
+  .embed-title {
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-base);
+  }
+
+  .embed-wrapper {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid rgba(109, 40, 217, 0.2);
+    background: rgba(109, 40, 217, 0.05);
+  }
+
+  :global(audio),
+  :global(iframe) {
+    border-radius: 0.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .embed-wrapper {
+      height: auto !important;
+    }
+  }
+</style>
