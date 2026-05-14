@@ -2,7 +2,6 @@
 export interface Props {
   title: string;
   description: string;
-  icon: string;
   features?: string[];
   cta?: {
     text: string;
@@ -15,7 +14,7 @@ const { title, description, icon, features = [], cta } = Astro.props;
 
 <div class="service-card">
   <div class="card-header">
-    <div class="icon">{icon}</div>
+    <div class="icon"><span class="icon-placeholder"></span></div>
     <h3>{title}</h3>
   </div>
 
@@ -42,20 +41,20 @@ const { title, description, icon, features = [], cta } = Astro.props;
 
 <style>
   .service-card {
-    background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.05));
-    border: 1px solid rgba(109, 40, 217, 0.3);
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(30, 41, 59, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1rem;
     padding: var(--spacing-xl);
     transition: all var(--transition-base);
     display: flex;
     flex-direction: column;
     height: 100%;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
   }
 
   .service-card:hover {
-    border-color: var(--color-accent);
-    box-shadow: var(--shadow-glow), var(--shadow-lg);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     transform: translateY(-8px);
   }
 
@@ -67,14 +66,22 @@ const { title, description, icon, features = [], cta } = Astro.props;
   }
 
   .icon {
-    font-size: 2.5rem;
-    min-width: 60px;
-    height: 60px;
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(109, 40, 217, 0.3), rgba(6, 182, 212, 0.3));
-    border-radius: 0.75rem;
+    background: linear-gradient(135deg, rgba(75, 85, 99, 0.35), rgba(107, 114, 128, 0.25));
+    border-radius: 1rem;
+  }
+
+  .icon-placeholder {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.7), rgba(226, 232, 240, 0.7));
+    border-radius: 0.6rem;
+    display: inline-block;
   }
 
   h3 {

@@ -5,21 +5,21 @@
   --color-primary-dark: #5b21b6;
   --color-primary-light: #8b5cf6;
   
-  /* Accent: Vibrant Cyan */
-  --color-accent: #06b6d4;
-  --color-accent-dark: #0891b2;
-  --color-accent-light: #22d3ee;
+  /* Accent: Muted Gray */
+  --color-accent: #9ca3af;
+  --color-accent-dark: #6b7280;
+  --color-accent-light: #d1d5db;
   
   /* Neutrals */
-  --color-dark: #0f172a;
-  --color-gray-900: #1e293b;
-  --color-gray-800: #334155;
-  --color-gray-700: #475569;
-  --color-gray-600: #64748b;
-  --color-gray-400: #cbd5e1;
-  --color-gray-200: #e2e8f0;
-  --color-gray-100: #f1f5f9;
-  --color-white: #ffffff;
+  --color-dark: #05070c;
+  --color-gray-900: #111827;
+  --color-gray-800: #1f2937;
+  --color-gray-700: #374151;
+  --color-gray-600: #4b5563;
+  --color-gray-400: #9ca3af;
+  --color-gray-200: #d1d5db;
+  --color-gray-100: #e5e7eb;
+  --color-white: #f8fafc;
   
   /* Semantic */
   --color-success: #10b981;
@@ -64,7 +64,7 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-glow: 0 0 20px rgba(109, 40, 217, 0.3);
+  --shadow-glow: 0 0 20px rgba(156, 163, 175, 0.25);
 }
 
 /* Reset and Base Styles */

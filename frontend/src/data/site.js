@@ -1,4 +1,3 @@
----
 // Data file con información de servicios
 // Útil para cuando necesites reutilizar datos en múltiples páginas
 
@@ -7,7 +6,7 @@ export const SERVICES = [
     id: 'mixing',
     title: 'Mixing',
     description: 'Balance perfecto de frecuencias, panning y dinámicas',
-    icon: '🎚️',
+    icon: '',
     features: [
       'Mezcla equilibrada',
       'Efectos y procesamiento',
@@ -20,7 +19,7 @@ export const SERVICES = [
     id: 'mastering',
     title: 'Mastering',
     description: 'Prepara tu música para cualquier plataforma',
-    icon: '🎯',
+    icon: '',
     features: [
       'Optimización de sonido',
       'Limitación de picos',
@@ -33,7 +32,7 @@ export const SERVICES = [
     id: 'recording',
     title: 'Interpretación',
     description: 'Grabación de voces, instrumentos e ideas',
-    icon: '🎤',
+    icon: '',
     features: [
       'Grabación profesional',
       'Edición y comping',
@@ -69,10 +68,10 @@ export const PORTFOLIO_PROJECTS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { name: 'Instagram', url: '#', icon: '📷' },
-  { name: 'SoundCloud', url: '#', icon: '🎵' },
-  { name: 'Spotify', url: '#', icon: '🎧' },
-  { name: 'YouTube', url: '#', icon: '▶️' }
+  { name: 'Instagram', url: '#' },
+  { name: 'SoundCloud', url: '#' },
+  { name: 'Spotify', url: '#' },
+  { name: 'YouTube', url: '#' }
 ];
 
 export const CONTACT_INFO = {

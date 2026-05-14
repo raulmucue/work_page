@@ -12,8 +12,8 @@ const menuItems = [
   <nav class="navbar">
     <div class="container navbar-content">
       <a href="/" class="logo">
-        <span class="logo-icon">♪</span>
-        <span class="logo-text">AudioStudio</span>
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span class="logo-text">Luminary Sound</span>
       </a>
       
       <ul class="nav-menu">
@@ -37,9 +37,9 @@ const menuItems = [
 
 <style>
   .header {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(109, 40, 217, 0.2);
+    background: linear-gradient(135deg, rgba(5, 7, 12, 0.96), rgba(17, 24, 39, 0.96));
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -68,15 +68,18 @@ const menuItems = [
   }
 
   .logo:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-light);
   }
 
   .logo-icon {
-    font-size: var(--font-size-2xl);
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #2d3748, #4b5563);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
   .nav-menu {
@@ -93,7 +96,7 @@ const menuItems = [
   }
 
   .nav-link:hover {
-    color: var(--color-accent);
+    color: var(--color-white);
   }
 
   .nav-link::after {
@@ -103,7 +106,7 @@ const menuItems = [
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: linear-gradient(90deg, rgba(156, 163, 175, 0.9), rgba(229, 231, 235, 0.9));
     transition: width var(--transition-base);
   }
 
@@ -124,7 +127,7 @@ const menuItems = [
   .mobile-toggle span {
     width: 25px;
     height: 3px;
-    background: var(--color-white);
+    background: var(--color-gray-400);
     border-radius: 2px;
     transition: all var(--transition-base);
   }
@@ -139,7 +142,7 @@ const menuItems = [
       flex-direction: column;
       gap: 0;
       background: var(--color-gray-900);
-      border-top: 1px solid rgba(109, 40, 217, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .nav-menu.active {
@@ -147,7 +150,7 @@ const menuItems = [
     }
 
     .nav-menu li {
-      border-bottom: 1px solid rgba(109, 40, 217, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-link {
