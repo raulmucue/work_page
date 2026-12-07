@@ -13,82 +13,86 @@ import PortfolioCard from '@components/PortfolioCard.astro';
   <section class="section">
     <div class="container">
       <div class="portfolio-grid">
+        <div class="portfolio-filters" role="group" aria-label="Filter portfolio by service">
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter-button" data-filter="mixing" aria-pressed="false">
+            Mixing
+          </button>
+          <button type="button" class="filter-button" data-filter="mastering" aria-pressed="false">
+            Mastering
+          </button>
+          <button type="button" class="filter-button" data-filter="recording" aria-pressed="false">
+            Recording
+          </button>
+          <button type="button" class="filter-button" data-filter="composition" aria-pressed="false">
+            Composition
+          </button>
+          <button type="button" class="filter-button" data-filter="production" aria-pressed="false">
+            Production
+          </button>
+        </div>
+
+        <p class="no-results" hidden>No projects found for this service yet.</p>
+
         <PortfolioCard
-          title="Indie Dreams"
-          category="Mixing & Mastering"
+          title="Echoes"
+          services={['Composition', 'Recording']}
           image="/portfolio/project-1.jpg"
-          description="Mixing and mastering for a 5-song indie pop EP"
-          details={[
-            'Artist: Dream Band',
-            'Genre: Indie Pop',
-            'Duration: 18 minutes',
-            'Platforms: Spotify, Apple Music, YouTube'
-          ]}
+          description="Composition and recording for a 5 track modern metal EP, including guitar, bass and ambience layers."
+          artist="Lumina"
+          spotifyUrl="https://open.spotify.com/intl-es/track/58WA2jTcjTEkkuawICqb1l?si=6048d5dd470e4743"
+          soundcloudUrl=""
         />
 
         <PortfolioCard
-          title="Electronic Vibes"
-          category="Mixing"
+          title="Invasion"
+          services={['mixing', 'mastering', 'recording', 'composition', 'production']}
           image="/portfolio/project-2.jpg"
-          description="Mixing for a full experimental electronic music album"
-          details={[
-            'Artist: Synth Wave',
-            'Genre: Electronic',
-            'Duration: 45 minutes',
-            'Technique: Immersive stereo mixing'
-          ]}
+          description="Full service production, including composition, recording, mixing and mastering for a 7 track modern metal EP."
+          artist="Crescentia"
+          spotifyUrl="https://open.spotify.com/intl-es/track/6b1wTaqK3VrgHdFZKuA7D9?si=211ff13641d4489f"
+          soundcloudUrl=""
         />
 
         <PortfolioCard
           title="Acoustic Sessions"
-          category="Recording & Mixing"
+          services={['recording', 'mixing']}
           image="/portfolio/project-3.jpg"
           description="Recording and mixing for live acoustic sessions"
-          details={[
-            'Artist: Local Collective',
-            'Genre: Acoustic',
-            'Duration: 30 minutes',
-            'Format: Video & Audio'
-          ]}
+          artist="Local Collective"
+          spotifyUrl=""
+          soundcloudUrl=""
         />
 
         <PortfolioCard
           title="Hip Hop Chronicles"
-          category="Mixing"
+          services={['mixing']}
           image="/portfolio/project-4.jpg"
           description="Mixing for hip-hop beats and vocal tracks"
-          details={[
-            'Artist: Various',
-            'Genre: Hip Hop / Rap',
-            'Duration: 60 minutes',
-            'Technique: Professional mixing'
-          ]}
+          artist="Various"
+          spotifyUrl=""
+          soundcloudUrl=""
         />
 
         <PortfolioCard
           title="Pop Commercial"
-          category="Mastering"
+          services={['mastering']}
           image="/portfolio/project-5.jpg"
           description="Mastering for commercial distribution"
-          details={[
-            'Artist: Pop Stars',
-            'Genre: Pop',
-            'Duration: 12 minutes',
-            'Delivery: Multiple formats'
-          ]}
+          artist="Pop Stars"
+          spotifyUrl=""
+          soundcloudUrl=""
         />
 
         <PortfolioCard
           title="Corporate Jingles"
-          category="Recording & Mixing"
+          services={['recording', 'production']}
           image="/portfolio/project-6.jpg"
           description="Recording and production of corporate jingles"
-          details={[
-            'Client: Company X',
-            'Genre: Commercial',
-            'Duration: 5 minutes',
-            'Scope: Marketing'
-          ]}
+          spotifyUrl=""
+          soundcloudUrl=""
         />
       </div>
     </div>
@@ -134,11 +138,71 @@ import PortfolioCard from '@components/PortfolioCard.astro';
   </section>
 </MainLayout>
 
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-button');
+  const portfolioCards = document.querySelectorAll<HTMLElement>('.portfolio-item');
+  const noResults = document.querySelector<HTMLElement>('.no-results');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedService = button.dataset.filter;
+      let visibleCards = 0;
+
+      filterButtons.forEach((filterButton) => {
+        const isActive = filterButton === button;
+        filterButton.classList.toggle('active', isActive);
+        filterButton.setAttribute('aria-pressed', String(isActive));
+      });
+
+      portfolioCards.forEach((card) => {
+        const services = card.dataset.services?.split(' ') ?? [];
+        const isVisible = selectedService === 'all' || services.includes(selectedService ?? '');
+        card.hidden = !isVisible;
+        if (isVisible) visibleCards += 1;
+      });
+
+      if (noResults) noResults.hidden = visibleCards > 0;
+    });
+  });
+</script>
+
 <style>
   .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: var(--spacing-lg);
+  }
+
+  .portfolio-filters {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+
+  .filter-button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    background: rgba(75, 85, 99, 0.2);
+    color: var(--color-gray-200);
+    font: inherit;
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .filter-button:hover,
+  .filter-button.active {
+    border-color: var(--color-accent);
+    background: rgba(156, 163, 175, 0.2);
+    color: var(--color-white);
+  }
+
+  .no-results {
+    grid-column: 1 / -1;
+    color: var(--color-gray-300);
+    text-align: center;
   }
 
   .stats-grid {

@@ -2,31 +2,87 @@
 export interface Props {
   title: string;
   image: string;
-  category: string;
+  services: string[];
   description: string;
-  details?: string[];
+  artist?: string;
+  spotifyUrl?: string;
+  soundcloudUrl?: string;
 }
 
-const { title, image, category, description, details = [] } = Astro.props;
+const {
+  title,
+  image,
+  services,
+  description,
+  artist,
+  spotifyUrl,
+  soundcloudUrl,
+} = Astro.props;
+
+const spotifyEmbedUrl = spotifyUrl
+  ? (() => {
+      const url = new URL(spotifyUrl);
+      if (url.protocol !== 'https:' || url.hostname !== 'open.spotify.com') {
+        throw new Error(`Invalid Spotify URL for portfolio project "${title}"`);
+      }
+      var path = url.pathname.replace(/^\/embed/, '');
+      path = url.pathname.replace(/^\/intl-es/, '');
+      return `https://open.spotify.com/embed${path}`;
+    })()
+  : undefined;
+
+const soundcloudEmbedUrl = soundcloudUrl
+  ? (() => {
+      const url = new URL(soundcloudUrl);
+      if (
+        url.protocol !== 'https:' ||
+        !['soundcloud.com', 'www.soundcloud.com'].includes(url.hostname)
+      ) {
+        throw new Error(`Invalid SoundCloud URL for portfolio project "${title}"`);
+      }
+      return `https://w.soundcloud.com/player/?url=${encodeURIComponent(url.href)}&color=%239ca3af&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&visual=true`;
+    })()
+  : undefined;
+
+const hasPlayer = Boolean(spotifyEmbedUrl || soundcloudEmbedUrl);
 ---
 
-<article class="portfolio-item">
-  <div class="item-image">
-    <img src={image} alt={title} />
-    <div class="overlay">
-      <span class="category">{category}</span>
-    </div>
+<article class="portfolio-item" data-services={services.map((service) => service.toLowerCase()).join(' ')}>
+  <div class={`item-image ${hasPlayer ? 'has-player' : ''}`}>
+    {!hasPlayer && <img src={image} alt={title} />}
+    {spotifyEmbedUrl && (
+      <iframe
+        class="cover-player spotify-player"
+        title={`Spotify player for ${title}`}
+        src={spotifyEmbedUrl}
+        width="100%"
+        height="250"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    )}
+    {soundcloudEmbedUrl && (
+      <iframe
+        class="cover-player"
+        title={`SoundCloud player for ${title}`}
+        src={soundcloudEmbedUrl}
+        width="100%"
+        height="232"
+        frameborder="0"
+        allow="autoplay"
+        loading="lazy"
+      ></iframe>
+    )}
   </div>
   <div class="item-content">
-    <h3>{title}</h3>
+    <h3>
+      <strong>{title}</strong>{artist && <> by <strong>{artist}</strong></>}
+    </h3>
     <p class="description">{description}</p>
-    {details.length > 0 && (
-      <ul class="details">
-        {details.map((detail) => (
-          <li>{detail}</li>
-        ))}
-      </ul>
-    )}
+    <div class="service-tags" aria-label="Project services">
+      {services.map((service) => <span class="service-tag">{service}</span>)}
+    </div>
   </div>
 </article>
 
@@ -48,11 +104,14 @@ const { title, image, category, description, details = [] } = Astro.props;
   }
 
   .item-image {
-    position: relative;
     width: 100%;
-    height: 250px;
+    height: 232px;
     overflow: hidden;
     background: rgba(75, 85, 99, 0.18);
+  }
+
+  .item-image.has-player {
+    height: auto;
   }
 
   .item-image img {
@@ -66,28 +125,19 @@ const { title, image, category, description, details = [] } = Astro.props;
     transform: scale(1.08);
   }
 
-  .overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(17, 24, 39, 0.88);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity var(--transition-base);
+  .cover-player {
+    display: block;
+    flex: none;
+    border: 0;
   }
 
-  .portfolio-item:hover .overlay {
-    opacity: 1;
+  .spotify-player {
+    /* Spotify leaves an empty strip below the expanded track player. */
+    margin-bottom: -18px;
   }
 
-  .category {
-    background: var(--color-gray-600);
-    color: var(--color-white);
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: 0.5rem;
-    font-weight: 600;
-    font-size: var(--font-size-sm);
+  .portfolio-item[hidden] {
+    display: none;
   }
 
   .item-content {
@@ -109,19 +159,22 @@ const { title, image, category, description, details = [] } = Astro.props;
     flex-grow: 1;
   }
 
-  .details {
-    list-style: none;
-    font-size: var(--font-size-sm);
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: auto;
+  }
+
+  .service-tag {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(156, 163, 175, 0.06);
     color: var(--color-gray-400);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    text-transform: capitalize;
   }
 
-  .details li {
-    padding: var(--spacing-xs) 0;
-  }
-
-  .details li::before {
-    content: '▸ ';
-    color: var(--color-gray-500);
-    margin-right: var(--spacing-sm);
-  }
 </style>
