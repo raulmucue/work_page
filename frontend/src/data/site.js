@@ -1,44 +1,44 @@
-// Data file con información de servicios
-// Útil para cuando necesites reutilizar datos en múltiples páginas
+// Data file containing service information
+// Useful when data needs to be reused across multiple pages
 
 export const SERVICES = [
   {
     id: 'mixing',
     title: 'Mixing',
-    description: 'Balance perfecto de frecuencias, panning y dinámicas',
+    description: 'Perfect balance of frequencies, panning, and dynamics',
     icon: '',
     features: [
-      'Mezcla equilibrada',
-      'Efectos y procesamiento',
-      'Master reference',
-      'Automatización profesional',
-      'Mezcla estéreo'
+      'Balanced mix',
+      'Effects and processing',
+      'Reference mastering',
+      'Professional automation',
+      'Stereo mix'
     ]
   },
   {
     id: 'mastering',
     title: 'Mastering',
-    description: 'Prepara tu música para cualquier plataforma',
+    description: 'Prepare your music for any platform',
     icon: '',
     features: [
-      'Optimización de sonido',
-      'Limitación de picos',
-      'Entrega multiformat',
-      'Optimización streaming',
+      'Sound optimization',
+      'Peak limiting',
+      'Multi-format delivery',
+      'Streaming optimization',
       'Reference mastering'
     ]
   },
   {
     id: 'recording',
-    title: 'Interpretación',
-    description: 'Grabación de voces, instrumentos e ideas',
+    title: 'Recording',
+    description: 'Recording of vocals, instruments, and ideas',
     icon: '',
     features: [
-      'Grabación profesional',
-      'Edición y comping',
-      'Producción de arreglos',
-      'Consultoría creativa',
-      'Sesiones remotas'
+      'Professional recording',
+      'Editing and comping',
+      'Arrangement production',
+      'Creative consulting',
+      'Remote sessions'
     ]
   }
 ];
@@ -49,22 +49,22 @@ export const PORTFOLIO_PROJECTS = [
     title: 'Indie Dreams',
     category: 'Mixing & Mastering',
     image: '/portfolio/project-1.jpg',
-    description: 'Mezcla y masterización de EP indie pop',
+    description: 'Mixing and mastering for an indie pop EP',
     artist: 'Dream Band',
     genre: 'Indie Pop',
-    duration: '18 minutos'
+    duration: '18 minutes'
   },
   {
     id: 2,
     title: 'Electronic Vibes',
     category: 'Mixing',
     image: '/portfolio/project-2.jpg',
-    description: 'Álbum completo de música electrónica',
+    description: 'Full electronic music album',
     artist: 'Synth Wave',
     genre: 'Electronic',
-    duration: '45 minutos'
+    duration: '45 minutes'
   }
-  // Agregar más proyectos aquí
+  // Add more projects here
 ];
 
 export const SOCIAL_LINKS = [
@@ -77,10 +77,10 @@ export const SOCIAL_LINKS = [
 export const CONTACT_INFO = {
   email: 'hello@example.com',
   phone: '+1 (234) 567-890',
-  location: 'Tu Ciudad, País',
+  location: 'Your City, Country',
   hours: {
     weekdays: '10:00 - 18:00',
     saturday: '10:00 - 14:00',
-    sunday: 'Cerrado'
+    sunday: 'Closed'
   }
 };

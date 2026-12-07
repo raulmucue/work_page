@@ -1,10 +1,10 @@
 ---
 const menuItems = [
-  { label: 'Servicios', href: '/servicios' },
+  { label: 'Services', href: '/servicios' },
   { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Sobre mí', href: '/sobre-mi' },
-  { label: 'Tienda', href: '/tienda' },
-  { label: 'Contacto', href: '/contacto' },
+  { label: 'About', href: '/sobre-mi' },
+  { label: 'Store', href: '/tienda' },
+  { label: 'Contact', href: '/contacto' },
 ];
 ---
 
@@ -26,7 +26,7 @@ const menuItems = [
         ))}
       </ul>
 
-      <button class="mobile-toggle" aria-label="Menú">
+      <button class="mobile-toggle" aria-label="Menu">
         <span></span>
         <span></span>
         <span></span>
@@ -178,7 +178,7 @@ const menuItems = [
       toggle.classList.toggle('active');
     });
 
-    // Cerrar menú al hacer click en un link
+    // Close menu when clicking a link
     document.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
         menu.classList.remove('active');

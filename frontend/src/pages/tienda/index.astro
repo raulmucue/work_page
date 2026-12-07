@@ -3,10 +3,10 @@ import MainLayout from '@layouts/MainLayout.astro';
 import HeroSection from '@components/HeroSection.astro';
 ---
 
-<MainLayout title="Tienda - AudioStudio">
+<MainLayout title="Store - AudioStudio">
   <HeroSection
-    heading="Tienda de Audio"
-    subheading="Recursos, presets y paquetes para mejorar tu producción musical"
+    heading="Audio Store"
+    subheading="Resources, presets, and packages to improve your music production"
   />
 
   <section class="section">
@@ -14,43 +14,43 @@ import HeroSection from '@components/HeroSection.astro';
       <div class="coming-soon">
         <div class="coming-soon-content">
           <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--spacing-lg);">
-            Tienda en Desarrollo
+            Store Under Development
           </h1>
           <p style="font-size: var(--font-size-lg); color: var(--color-gray-300); margin-bottom: var(--spacing-xl);">
-            Estamos preparando una selección especial de recursos, presets y cursos
-            para productores musicales. Próximamente disponible.
+            We are preparing a special selection of resources, presets, and courses
+            for music producers. Coming soon.
           </p>
 
           <div class="coming-soon-preview">
             <div class="preview-item">
               <h3>Presets</h3>
-              <p>Paquetes de presets profesionales para DAWs populares</p>
+              <p>Professional preset packs for popular DAWs</p>
             </div>
             <div class="preview-item">
-              <h3>Cursos</h3>
-              <p>Tutoriales en video sobre mixing, mastering y producción</p>
+              <h3>Courses</h3>
+              <p>Video tutorials about mixing, mastering, and production</p>
             </div>
             <div class="preview-item">
-              <h3>Plantillas</h3>
-              <p>Templates de sesión lista para usar en tu DAW</p>
+              <h3>Templates</h3>
+              <p>Session templates ready to use in your DAW</p>
             </div>
             <div class="preview-item">
               <h3>E-books</h3>
-              <p>Guías completas sobre técnicas de producción</p>
+              <p>Complete guides about production techniques</p>
             </div>
           </div>
 
           <div class="newsletter-signup">
-            <h3>Notificaciones de Tienda</h3>
-            <p>Suscríbete para recibir notificaciones cuando la tienda esté lista</p>
+            <h3>Store Notifications</h3>
+            <p>Subscribe to receive a notification when the store is ready</p>
             <form class="newsletter-form" id="newsletter-form">
               <input
                 type="email"
-                placeholder="Tu email..."
+                placeholder="Your email..."
                 required
               />
               <button type="submit" class="button button-primary">
-                Notificarme
+                Notify Me
               </button>
             </form>
             <div id="newsletter-message" class="newsletter-message" style="display: none;"></div>
@@ -63,36 +63,36 @@ import HeroSection from '@components/HeroSection.astro';
   <section class="section categories">
     <div class="container">
       <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">
-        Categorías Planeadas
+        Planned Categories
       </h2>
 
       <div class="categories-grid">
         <div class="category-card">
           <div class="category-icon"><span class="category-placeholder"></span></div>
           <h3>Mixing Essentials</h3>
-          <p>Todo lo que necesitas para mezclas profesionales</p>
-          <span class="coming-badge">Próximo</span>
+          <p>Everything you need for professional mixes</p>
+          <span class="coming-badge">Coming Soon</span>
         </div>
 
         <div class="category-card">
           <div class="category-icon"><span class="category-placeholder"></span></div>
           <h3>Mastering Toolkit</h3>
-          <p>Herramientas y guías para masterización</p>
-          <span class="coming-badge">Próximo</span>
+          <p>Tools and guides for mastering</p>
+          <span class="coming-badge">Coming Soon</span>
         </div>
 
         <div class="category-card">
           <div class="category-icon"><span class="category-placeholder"></span></div>
           <h3>Vocal Production</h3>
-          <p>Especializado en grabación y tratamiento de voces</p>
-          <span class="coming-badge">Próximo</span>
+          <p>Specialized in vocal recording and processing</p>
+          <span class="coming-badge">Coming Soon</span>
         </div>
 
         <div class="category-card">
           <div class="category-icon"><span class="category-placeholder"></span></div>
           <h3>Synth & Keys</h3>
-          <p>Presets y técnicas para síntesis</p>
-          <span class="coming-badge">Próximo</span>
+          <p>Presets and techniques for synthesis</p>
+          <span class="coming-badge">Coming Soon</span>
         </div>
       </div>
     </div>
@@ -286,7 +286,7 @@ import HeroSection from '@components/HeroSection.astro';
       const email = formData.get('email');
 
       try {
-        // Aquí es donde enviarías los datos a tu backend
+        // This is where you would send the data to your backend
         // const response = await fetch('/api/newsletter', {
         //   method: 'POST',
         //   headers: { 'Content-Type': 'application/json' },
@@ -295,7 +295,7 @@ import HeroSection from '@components/HeroSection.astro';
 
         const messageEl = document.getElementById('newsletter-message') as HTMLDivElement;
         if (messageEl) {
-          messageEl.textContent = '✓ Te notificaremos cuando la tienda esté lista.';
+          messageEl.textContent = '✓ We will notify you when the store is ready.';
           messageEl.classList.add('success');
           messageEl.style.display = 'block';
         }
@@ -308,7 +308,7 @@ import HeroSection from '@components/HeroSection.astro';
       } catch (error) {
         const messageEl = document.getElementById('newsletter-message') as HTMLDivElement;
         if (messageEl) {
-          messageEl.textContent = '✗ Error al registrar. Intenta de nuevo.';
+          messageEl.textContent = '✗ Registration error. Please try again.';
           messageEl.style.display = 'block';
         }
       }

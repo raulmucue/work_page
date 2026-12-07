@@ -5,51 +5,51 @@ import ServiceCard from '@components/ServiceCard.astro';
 import EmbedComponent from '@components/EmbedComponent.astro';
 ---
 
-<MainLayout title="AudioStudio - Mixing, Mastering e Interpretación">
+<MainLayout title="AudioStudio - Mixing, Mastering and Recording">
   <HeroSection
-    heading="Transforma tu sonido"
-    subheading="Servicios profesionales de mixing, mastering e interpretación para tu proyecto musical"
-    cta={{ text: 'Explorar servicios', href: '/servicios' }}
+    heading="Transform Your Sound"
+    subheading="Professional mixing, mastering, and recording services for your music project"
+    cta={{ text: 'Explore Services', href: '/servicios' }}
   />
 
   <section class="section services-preview">
     <div class="container">
       <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">
-        Nuestros Servicios
+        Our Services
       </h2>
 
       <div class="services-grid">
         <ServiceCard
           title="Mixing"
-          description="Balance perfecto de frecuencias, panning y dinámicas"
+          description="Perfect balance of frequencies, panning, and dynamics"
           features={[
-            'Mezcla equilibrada',
-            'Efectos y procesamiento',
-            'Master reference'
+            'Balanced mix',
+            'Effects and processing',
+            'Reference mastering'
           ]}
-          cta={{ text: 'Saber más', href: '/servicios#mixing' }}
+          cta={{ text: 'Learn more', href: '/servicios#mixing' }}
         />
 
         <ServiceCard
           title="Mastering"
-          description="Prepara tu música para cualquier plataforma"
+          description="Prepare your music for any platform"
           features={[
-            'Optimización de sonido',
-            'Limitación de picos',
-            'Entrega multiformat'
+            'Sound optimization',
+            'Peak limiting',
+            'Multi-format delivery'
           ]}
-          cta={{ text: 'Saber más', href: '/servicios#mastering' }}
+          cta={{ text: 'Learn more', href: '/servicios#mastering' }}
         />
 
         <ServiceCard
-          title="Interpretación"
-          description="Grabación de voces, instrumentos e ideas"
+          title="Recording"
+          description="Recording of vocals, instruments, and ideas"
           features={[
-            'Grabación profesional',
-            'Edición y comping',
-            'Producción de arreglos'
+            'Professional recording',
+            'Editing and comping',
+            'Arrangement production'
           ]}
-          cta={{ text: 'Saber más', href: '/servicios#interpretacion' }}
+          cta={{ text: 'Learn more', href: '/servicios#recording' }}
         />
       </div>
     </div>
@@ -58,22 +58,22 @@ import EmbedComponent from '@components/EmbedComponent.astro';
   <section class="section portfolio-preview">
     <div class="container">
       <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">
-        Trabajo Reciente
+        Recent Work
       </h2>
       <p style="text-align: center; color: var(--color-gray-400); max-width: 600px; margin: 0 auto var(--spacing-2xl);">
-        Escucha algunos de los proyectos en los que hemos trabajado
+        Listen to some of the projects we have worked on
       </p>
 
       <div class="embeds-grid">
         <EmbedComponent
           type="soundcloud"
           src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1234567&color=%239ca3af&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
-          description="Proyecto 1 - Indie Pop"
+          description="Project 1 - Indie Pop"
         />
         <EmbedComponent
           type="youtube"
           src="dQw4w9WgXcQ"
-          description="Sesión de Mixing - En vivo"
+          description="Mixing Session - Live"
         />
       </div>
     </div>
@@ -82,9 +82,9 @@ import EmbedComponent from '@components/EmbedComponent.astro';
   <section class="section cta-final">
     <div class="container">
       <div class="cta-box">
-        <h2>¿Listo para llevar tu música al siguiente nivel?</h2>
-        <p>Contacta conmigo para hablar sobre tu proyecto</p>
-        <a href="/contacto" class="button button-primary">Enviar mensaje</a>
+        <h2>Ready to take your music to the next level?</h2>
+        <p>Contact me to discuss your project</p>
+        <a href="/contacto" class="button button-primary">Send a Message</a>
       </div>
     </div>
   </section>
